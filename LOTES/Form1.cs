@@ -328,108 +328,43 @@ namespace LOTES
             return aprovado;
         }
 
-        //private void button2_Click(object sender, EventArgs e)
-        //{
-        //    TSM.Model Model = new TSM.Model();
-        //    if (Model.GetProjectInfo().ProjectNumber == label10.Text)
-        //    {
-        //        ArrayList PECASRAL = SELECTMODEL();
-        //        string[] profilePrefixes = { "AT", "TC", "FW", "IW", "IC", "MT", "TL", "P0", "P1", "P2", "P4", "P5", "P6" };
-
-        //        foreach (TSM.Part item in PECASRAL)
-        //        {
-        //            string profile = null;
-        //            item.GetReportProperty("PROFILE", ref profile);
-
-        //            string material = null;
-        //            item.GetReportProperty("MATERIAL", ref material);
-
-        //            bool perfilMatch = !string.IsNullOrEmpty(profile) &&
-        //                profilePrefixes.Any(p => profile.StartsWith(p, StringComparison.OrdinalIgnoreCase));
-        //            bool materialMatch = !string.IsNullOrEmpty(material) &&
-        //                (material.IndexOf("DX51", StringComparison.OrdinalIgnoreCase) >= 0 ||
-        //                 material.IndexOf("S220GD", StringComparison.OrdinalIgnoreCase) >= 0);
-
-        //            if (perfilMatch || materialMatch)
-        //            {
-        //                string chapa = null;
-        //                item.GetUserProperty("CHAPA_LACADA", ref chapa);
-        //                if (string.IsNullOrEmpty(chapa))
-        //                {
-        //                    MessageBox.Show(
-        //                        "O perfil \"" + profile + "\" com material \"" + material + "\" não tem RAL atribuído." + Environment.NewLine +
-        //                        "Por favor atribua o RAL a este perfil.",
-        //                        "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        //                    return;
-        //                }
-        //            }
-        //        }
-        //    }
-
-        //    if (Model.GetProjectInfo().ProjectNumber == label10.Text)
-        //    {
-        //        if (!textBox4.Text.Contains(";"))
-        //        {
-
-
-        //        ArrayList PECAS = SELECTMODEL();
-
-        //        if (verificaçaopintura(PECAS))
-        //        {
-        //            string existe = null;
-        //            bool x = false;
-        //            bool c = false;
-
-        //            foreach (TSM.Part item in PECAS)
-        //            {
-        //                item.GetUserProperty("lote_number", ref existe);
-
-
-        //                if (!String.IsNullOrEmpty(existe) && x == false)
-        //                {
-        //                    x = true;
-        //                    DialogResult d = MessageBox.Show("Foram detectadas peças ja loteadas deseja sobrepôr" + Environment.NewLine + Environment.NewLine + "Atenção este recurso pode surgir erros recomenda-se anular o lote e atribuir-lo novamente." + Environment.NewLine + Environment.NewLine + "Pode utilizar a mesma seleção apenas terá de carregar no botão apaga lote e carregar novamente em adicionar lote.", "Atenção", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-        //                    if (d == DialogResult.Yes)
-        //                    {
-        //                        c = false;
-        //                    }
-        //                    else
-        //                    {
-        //                        c = true;
-        //                    }
-        //                }
-        //                else
-        //                {
-        //                    if (c == false)
-        //                    {
-        //                        item.SetUserProperty("lote_number", comboBox2.Text);
-        //                        item.SetUserProperty("lote_data", dateTimePicker1.Value.ToShortDateString());
-        //                        item.SetUserProperty("Local_descarga", textBox4.Text);
-        //                    }
-        //                }
-        //            }
-        //            TSM.Model M = new Model();
-
-        //            File.AppendAllText(M.GetInfo().ModelPath.ToString() + "\\logs\\OFelizLotes.txt", comboBox2.Text + Environment.NewLine);
-        //            ACTULIZAlist();
-
-        //            lblinfo.Text = "Concluido";
-        //            Model.CommitChanges();
-        //        }
-        //        else
-        //        {
-        //            MessageBox.Show("Existem conjuntos sem esquema" + Environment.NewLine + "Não é permitido lotear sem esquema atribuido","ERRO",MessageBoxButtons.OK,MessageBoxIcon.Error);
-        //        }
-        //        }else
-        //        {
-        //            MessageBox.Show("Utilize outro caracter no local de descarga que nao seja o ';'" + Environment.NewLine + "Não é permitido lotear.", "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        //        }
-        //    }
-        //}
-
         private void button2_Click(object sender, EventArgs e)
         {
             TSM.Model Model = new TSM.Model();
+            if (Model.GetProjectInfo().ProjectNumber == label10.Text)
+            {
+                ArrayList PECASRAL = SELECTMODEL();
+                string[] profilePrefixes = { "AT", "TC", "FW", "IW", "IC", "MT", "TL", "P0", "P1", "P2", "P4", "P5", "P6" };
+
+                foreach (TSM.Part item in PECASRAL)
+                {
+                    string profile = null;
+                    item.GetReportProperty("PROFILE", ref profile);
+
+                    string material = null;
+                    item.GetReportProperty("MATERIAL", ref material);
+
+                    bool perfilMatch = !string.IsNullOrEmpty(profile) &&
+                        profilePrefixes.Any(p => profile.StartsWith(p, StringComparison.OrdinalIgnoreCase));
+                    bool materialMatch = !string.IsNullOrEmpty(material) &&
+                        (material.IndexOf("DX51", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         material.IndexOf("S220GD", StringComparison.OrdinalIgnoreCase) >= 0);
+
+                    if (perfilMatch || materialMatch)
+                    {
+                        string chapa = null;
+                        item.GetUserProperty("CHAPA_LACADA", ref chapa);
+                        if (string.IsNullOrEmpty(chapa))
+                        {
+                            MessageBox.Show(
+                                "O perfil \"" + profile + "\" com material \"" + material + "\" não tem RAL atribuído." + Environment.NewLine +
+                                "Por favor atribua o RAL a este perfil.",
+                                "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                    }
+                }
+            }
+
             if (Model.GetProjectInfo().ProjectNumber == label10.Text)
             {
                 if (!textBox4.Text.Contains(";"))
