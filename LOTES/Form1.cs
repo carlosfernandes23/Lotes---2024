@@ -336,6 +336,37 @@ namespace LOTES
                 ArrayList PECASRAL = SELECTMODEL();
                 string[] profilePrefixes = { "AT", "TC", "FW", "IW", "IC", "MT", "TL", "P0", "P1", "P2", "P4", "P5", "P6" };
 
+                //    foreach (TSM.Part item in PECASRAL)
+                //    {
+                //        string profile = null;
+                //        item.GetReportProperty("PROFILE", ref profile);
+
+                //        string material = null;
+                //        item.GetReportProperty("MATERIAL", ref material);
+
+                //        bool perfilMatch = !string.IsNullOrEmpty(profile) &&
+                //            profilePrefixes.Any(p => profile.StartsWith(p, StringComparison.OrdinalIgnoreCase));
+                //        bool materialMatch = !string.IsNullOrEmpty(material) &&
+                //            (material.IndexOf("DX51", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                //             material.IndexOf("S220GD", StringComparison.OrdinalIgnoreCase) >= 0);
+
+                //        if (perfilMatch || materialMatch)
+                //        {
+                //            string chapa = null;
+                //            item.GetUserProperty("CHAPA_LACADA", ref chapa);
+                //            if (string.IsNullOrEmpty(chapa))
+                //            {
+                //                MessageBox.Show(
+                //                    "O perfil \"" + profile + "\" com material \"" + material + "\" não tem RAL atribuído." + Environment.NewLine +
+                //                    "Por favor atribua o RAL a este perfil.",
+                //                    "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //            }
+                //        }
+                //    }
+                //}
+
+                bool encontrouErro = false;
+
                 foreach (TSM.Part item in PECASRAL)
                 {
                     string profile = null;
@@ -356,12 +387,18 @@ namespace LOTES
                         item.GetUserProperty("CHAPA_LACADA", ref chapa);
                         if (string.IsNullOrEmpty(chapa))
                         {
-                            MessageBox.Show(
-                                "O perfil \"" + profile + "\" com material \"" + material + "\" não tem RAL atribuído." + Environment.NewLine +
-                                "Por favor atribua o RAL a este perfil.",
-                                "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            encontrouErro = true;
+                            break; // Para aqui se já encontrou um erro
                         }
                     }
+                }
+
+                if (encontrouErro)
+                {
+                    MessageBox.Show(
+                        "Um ou mais perfis com material DX51 ou S220GD não têm RAL atribuído." + Environment.NewLine +
+                        "Por favor, atribua o RAL aos perfis necessários.",
+                        "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 
