@@ -90,6 +90,7 @@
             this.label20 = new System.Windows.Forms.Label();
             this.label21 = new System.Windows.Forms.Label();
             this.comboBox7 = new System.Windows.Forms.ComboBox();
+            this.buttonenviaremail = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -256,6 +257,7 @@
             // panel2
             // 
             this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel2.Controls.Add(this.buttonenviaremail);
             this.panel2.Controls.Add(this.button6);
             this.panel2.Controls.Add(this.label12);
             this.panel2.Controls.Add(this.comboBox2);
@@ -267,7 +269,7 @@
             this.panel2.Controls.Add(this.label5);
             this.panel2.Location = new System.Drawing.Point(1, 303);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(436, 164);
+            this.panel2.Size = new System.Drawing.Size(436, 201);
             this.panel2.TabIndex = 13;
             // 
             // button6
@@ -402,7 +404,7 @@
             this.panel3.Controls.Add(this.Pesoselec);
             this.panel3.Controls.Add(this.label8);
             this.panel3.Controls.Add(this.TXTPESO);
-            this.panel3.Location = new System.Drawing.Point(1, 473);
+            this.panel3.Location = new System.Drawing.Point(2, 510);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(436, 89);
             this.panel3.TabIndex = 20;
@@ -465,7 +467,7 @@
             this.listBox1.FormattingEnabled = true;
             this.listBox1.Location = new System.Drawing.Point(443, 51);
             this.listBox1.Name = "listBox1";
-            this.listBox1.Size = new System.Drawing.Size(179, 511);
+            this.listBox1.Size = new System.Drawing.Size(179, 550);
             this.listBox1.TabIndex = 21;
             this.listBox1.DoubleClick += new System.EventHandler(this.listBox1_DoubleClick);
             // 
@@ -504,7 +506,7 @@
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.label14.Location = new System.Drawing.Point(1, 565);
+            this.label14.Location = new System.Drawing.Point(5, 602);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(64, 20);
             this.label14.TabIndex = 25;
@@ -759,11 +761,23 @@
             this.comboBox7.TabIndex = 23;
             this.comboBox7.SelectedIndexChanged += new System.EventHandler(this.comboBox4_SelectedIndexChanged);
             // 
+            // buttonenviaremail
+            // 
+            this.buttonenviaremail.BackColor = System.Drawing.Color.DimGray;
+            this.buttonenviaremail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonenviaremail.Location = new System.Drawing.Point(3, 165);
+            this.buttonenviaremail.Name = "buttonenviaremail";
+            this.buttonenviaremail.Size = new System.Drawing.Size(428, 29);
+            this.buttonenviaremail.TabIndex = 25;
+            this.buttonenviaremail.Text = "ENVIAR EMAIL";
+            this.buttonenviaremail.UseVisualStyleBackColor = false;
+            this.buttonenviaremail.Click += new System.EventHandler(this.buttonenviaremail_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(632, 584);
+            this.ClientSize = new System.Drawing.Size(632, 631);
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.label15);
@@ -777,8 +791,8 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.lblinfo);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MaximumSize = new System.Drawing.Size(648, 623);
-            this.MinimumSize = new System.Drawing.Size(648, 623);
+            this.MaximumSize = new System.Drawing.Size(648, 670);
+            this.MinimumSize = new System.Drawing.Size(648, 670);
             this.Name = "Form1";
             this.Text = "Versao 2024 -- LOTES";
             this.TopMost = true;
@@ -863,6 +877,7 @@
         private System.Windows.Forms.Label label20;
         private System.Windows.Forms.Label label21;
         private System.Windows.Forms.ComboBox comboBox7;
+        private System.Windows.Forms.Button buttonenviaremail;
     }
 }
 

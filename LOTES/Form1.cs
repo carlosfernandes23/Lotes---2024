@@ -1,21 +1,16 @@
 ﻿using System;
-using System.IO;
+using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
+using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using TSM = Tekla.Structures.Model;
 using Tekla.Structures;
-using Tekla.Structures.Geometry3d;
-using Tekla.Structures.Model.UI;
 using Tekla.Structures.Filtering;
 using Tekla.Structures.Filtering.Categories;
-using System.Collections;
+using Tekla.Structures.Geometry3d;
 using Tekla.Structures.Model;
+using Tekla.Structures.Model.UI;
+using TSM = Tekla.Structures.Model;
 
 
 namespace LOTES
@@ -327,45 +322,13 @@ namespace LOTES
 
             return aprovado;
         }
-
-        private void button2_Click(object sender, EventArgs e)
+        private bool VerficarRal()
         {
             TSM.Model Model = new TSM.Model();
             if (Model.GetProjectInfo().ProjectNumber == label10.Text)
             {
                 ArrayList PECASRAL = SELECTMODEL();
                 string[] profilePrefixes = { "AT", "TC", "FW", "IW", "IC", "MT", "TL", "P0", "P1", "P2", "P4", "P5", "P6" };
-
-                //    foreach (TSM.Part item in PECASRAL)
-                //    {
-                //        string profile = null;
-                //        item.GetReportProperty("PROFILE", ref profile);
-
-                //        string material = null;
-                //        item.GetReportProperty("MATERIAL", ref material);
-
-                //        bool perfilMatch = !string.IsNullOrEmpty(profile) &&
-                //            profilePrefixes.Any(p => profile.StartsWith(p, StringComparison.OrdinalIgnoreCase));
-                //        bool materialMatch = !string.IsNullOrEmpty(material) &&
-                //            (material.IndexOf("DX51", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                //             material.IndexOf("S220GD", StringComparison.OrdinalIgnoreCase) >= 0);
-
-                //        if (perfilMatch || materialMatch)
-                //        {
-                //            string chapa = null;
-                //            item.GetUserProperty("CHAPA_LACADA", ref chapa);
-                //            if (string.IsNullOrEmpty(chapa))
-                //            {
-                //                MessageBox.Show(
-                //                    "O perfil \"" + profile + "\" com material \"" + material + "\" não tem RAL atribuído." + Environment.NewLine +
-                //                    "Por favor atribua o RAL a este perfil.",
-                //                    "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                //            }
-                //        }
-                //    }
-                //}
-
-                bool encontrouErro = false;
 
                 foreach (TSM.Part item in PECASRAL)
                 {
@@ -387,27 +350,32 @@ namespace LOTES
                         item.GetUserProperty("CHAPA_LACADA", ref chapa);
                         if (string.IsNullOrEmpty(chapa))
                         {
-                            encontrouErro = true;
-                            break; // Para aqui se já encontrou um erro
+                            MessageBox.Show(
+                                "Um ou mais perfis não têm RAL atribuído." + Environment.NewLine +
+                                "Por favor, atribua o RAL aos perfis necessários.",
+                                "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return false;
                         }
                     }
                 }
-
-                if (encontrouErro)
-                {
-                    MessageBox.Show(
-                        "Um ou mais perfis com material DX51 ou S220GD não têm RAL atribuído." + Environment.NewLine +
-                        "Por favor, atribua o RAL aos perfis necessários.",
-                        "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
             }
+            return true;
+        }
+        private void button2_Click(object sender, EventArgs e)
+        {
+            string utilizador = Environment.UserName.ToLower();
 
+            string[] utilizadoresPermitidos = { "helder.silva", "luis.silva" };
+
+            if (!VerficarRal() && !utilizadoresPermitidos.Contains(utilizador))
+            {
+                return;
+            }
+            TSM.Model Model = new TSM.Model();
             if (Model.GetProjectInfo().ProjectNumber == label10.Text)
             {
                 if (!textBox4.Text.Contains(";"))
                 {
-
-
                     ArrayList PECAS = SELECTMODEL();
 
                     if (verificaçaopintura(PECAS))
@@ -445,7 +413,6 @@ namespace LOTES
                             }
                         }
                         TSM.Model M = new Model();
-
                         File.AppendAllText(M.GetInfo().ModelPath.ToString() + "\\logs\\OFelizLotes.txt", comboBox2.Text + Environment.NewLine);
                         ACTULIZAlist();
 
@@ -463,7 +430,6 @@ namespace LOTES
                 }
             }
         }
-
         internal ArrayList SELECTMODEL()
         {
             lblinfo.Text = "Comunicar com tekla";
@@ -955,7 +921,13 @@ namespace LOTES
             }
             
         }
-                
-        
+
+        private void buttonenviaremail_Click(object sender, EventArgs e)
+        {
+            this.Visible = false;
+            Fabrico F = new Fabrico();
+            F.ShowDialog();
+            this.Visible = true;
+        }
     }
 }
