@@ -328,7 +328,7 @@ namespace LOTES
             if (Model.GetProjectInfo().ProjectNumber == label10.Text)
             {
                 ArrayList PECASRAL = SELECTMODEL();
-                string[] profilePrefixes = { "AT", "TC", "FW", "IW", "IC", "MT", "TL", "P0", "P1", "P2", "P4", "P5", "P6" };
+                string[] profilePrefixes = { "ABA", "AT", "TC", "FW", "IW", "IC", "MT", "TL", "P0", "P1", "P2", "P4", "P5", "P6", "SINUS" };
 
                 foreach (TSM.Part item in PECASRAL)
                 {
@@ -340,18 +340,15 @@ namespace LOTES
 
                     bool perfilMatch = !string.IsNullOrEmpty(profile) &&
                         profilePrefixes.Any(p => profile.StartsWith(p, StringComparison.OrdinalIgnoreCase));
-                    bool materialMatch = !string.IsNullOrEmpty(material) &&
-                        (material.IndexOf("DX51", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                         material.IndexOf("S220GD", StringComparison.OrdinalIgnoreCase) >= 0);
 
-                    if (perfilMatch || materialMatch)
+                    if (perfilMatch)
                     {
                         string chapa = null;
-                        item.GetUserProperty("CHAPA_LACADA", ref chapa);
+                        item.GetUserProperty("Ralespcor", ref chapa);
                         if (string.IsNullOrEmpty(chapa))
                         {
                             MessageBox.Show(
-                                "Um ou mais perfis não têm RAL atribuído." + Environment.NewLine +
+                                "Um ou mais perfis de CObertura não têm RAL atribuído." + Environment.NewLine +
                                 "Por favor, atribua o RAL aos perfis necessários.",
                                 "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             return false;
@@ -361,13 +358,48 @@ namespace LOTES
             }
             return true;
         }
+
+        private bool VerificarMaterial()
+        {
+            TSM.Model Model = new TSM.Model();
+            if (Model.GetProjectInfo().ProjectNumber == label10.Text)
+            {
+                ArrayList PECAS = SELECTMODEL();
+
+                foreach (TSM.Part item in PECAS)
+                {
+                    string material = null;
+                    item.GetReportProperty("MATERIAL", ref material);
+
+                    bool materialMatch = !string.IsNullOrEmpty(material) &&
+                        (material.IndexOf("DX51", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         material.IndexOf("S220GD", StringComparison.OrdinalIgnoreCase) >= 0);
+
+                    if (materialMatch)
+                    {
+                        string chapa = null;
+                        item.GetUserProperty("CHAPA_LACADA", ref chapa);
+                        if (string.IsNullOrEmpty(chapa))
+                        {
+                            MessageBox.Show(
+                                "Um ou mais materiais ( DX51 ou S220GD ) não têm RAL atribuído." + Environment.NewLine +
+                                "Por favor, atribua o RAL aos materiais necessários.",
+                                "ERRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return false;
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+
         private void button2_Click(object sender, EventArgs e)
         {
             string utilizador = Environment.UserName.ToLower();
 
             string[] utilizadoresPermitidos = { "helder.silva", "luis.silva" };
 
-            if (!VerficarRal() && !utilizadoresPermitidos.Contains(utilizador))
+            if ((!VerficarRal() || !VerificarMaterial()) && !utilizadoresPermitidos.Contains(utilizador))
             {
                 return;
             }

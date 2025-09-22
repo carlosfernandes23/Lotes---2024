@@ -45,6 +45,7 @@
             this.label13 = new System.Windows.Forms.Label();
             this.comboBox3 = new System.Windows.Forms.ComboBox();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.buttonenviaremail = new System.Windows.Forms.Button();
             this.button6 = new System.Windows.Forms.Button();
             this.label12 = new System.Windows.Forms.Label();
             this.comboBox2 = new System.Windows.Forms.ComboBox();
@@ -90,7 +91,6 @@
             this.label20 = new System.Windows.Forms.Label();
             this.label21 = new System.Windows.Forms.Label();
             this.comboBox7 = new System.Windows.Forms.ComboBox();
-            this.buttonenviaremail = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -271,6 +271,18 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(436, 201);
             this.panel2.TabIndex = 13;
+            // 
+            // buttonenviaremail
+            // 
+            this.buttonenviaremail.BackColor = System.Drawing.Color.DimGray;
+            this.buttonenviaremail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonenviaremail.Location = new System.Drawing.Point(3, 165);
+            this.buttonenviaremail.Name = "buttonenviaremail";
+            this.buttonenviaremail.Size = new System.Drawing.Size(428, 29);
+            this.buttonenviaremail.TabIndex = 25;
+            this.buttonenviaremail.Text = "ENVIAR EMAIL";
+            this.buttonenviaremail.UseVisualStyleBackColor = false;
+            this.buttonenviaremail.Click += new System.EventHandler(this.buttonenviaremail_Click);
             // 
             // button6
             // 
@@ -761,18 +773,6 @@
             this.comboBox7.TabIndex = 23;
             this.comboBox7.SelectedIndexChanged += new System.EventHandler(this.comboBox4_SelectedIndexChanged);
             // 
-            // buttonenviaremail
-            // 
-            this.buttonenviaremail.BackColor = System.Drawing.Color.DimGray;
-            this.buttonenviaremail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.buttonenviaremail.Location = new System.Drawing.Point(3, 165);
-            this.buttonenviaremail.Name = "buttonenviaremail";
-            this.buttonenviaremail.Size = new System.Drawing.Size(428, 29);
-            this.buttonenviaremail.TabIndex = 25;
-            this.buttonenviaremail.Text = "ENVIAR EMAIL";
-            this.buttonenviaremail.UseVisualStyleBackColor = false;
-            this.buttonenviaremail.Click += new System.EventHandler(this.buttonenviaremail_Click);
-            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -794,7 +794,7 @@
             this.MaximumSize = new System.Drawing.Size(648, 670);
             this.MinimumSize = new System.Drawing.Size(648, 670);
             this.Name = "Form1";
-            this.Text = "Versao 2024 -- LOTES";
+            this.Text = "Versao 2025 -- LOTES";
             this.TopMost = true;
             this.Load += new System.EventHandler(this.Form1_Load);
             this.panel1.ResumeLayout(false);

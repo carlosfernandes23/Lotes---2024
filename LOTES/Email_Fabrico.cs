@@ -1,33 +1,19 @@
-﻿using System;
+﻿using LOTES;
+using Microsoft.Identity.Client;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
-using System.Net.Mail;
-using System.Net;
-using System.Security.Cryptography.X509Certificates;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Tab;
-using System.Net.Mime;
-using System.IO;
 using Tekla.Structures.Model;
-using Newtonsoft.Json;
-using HtmlAgilityPack;
-using HtmlDocument = HtmlAgilityPack.HtmlDocument;
-using Microsoft.Identity.Client;
-using System.Net.Http;
-using Render;
-using System.Web.UI.WebControls;
-using com.itextpdf.text.pdf;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using iTextSharp.text.pdf.codec;
-using Guna.UI2.WinForms;
-using Point = System.Drawing.Point;
 using Color = System.Drawing.Color;
-using LOTES;
+using Point = System.Drawing.Point;
 
 
 namespace TeklaArtigosOfeliz
